@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>病例管理 - 病历质控系统</title>
+  <link rel="stylesheet" href="case-quality-control-replica.css" />
+</head>
+<body>
+  <section class="app" id="app">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="logo-mark">十</div>
+        <div>
+          <h2>病历质控系统</h2>
+          <p>Medical Record Quality Control System</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="dashboard.html"><i>⌂</i><span>工作台</span></a>
+        <a href="cases.html" class="active"><i>▣</i><span>病例管理</span></a>
+        <a href="caseQc.html"><i>▤</i><span>病历质控</span></a>
+        <a href="quality.html"><i>✎</i><span>问题整改</span></a>
+        <a href="approval.html"><i>✓</i><span>审批中心</span></a>
+        <a href="template.html"><i>▥</i><span>质控规则</span></a>
+        <a href="insuranceRules.html"><i>◇</i><span>医保用药规则</span></a>
+        <a href="reports.html"><i>▧</i><span>BI分析</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left"><h5>病例管理</h5></div>
+        <div class="top-actions">
+          <div class="notice">♧<span class="badge">12</span></div>
+          <div>?</div>
+          <div class="user">
+            <div class="avatar">张</div>
+            <div><strong>张三</strong><span>主治医师⌄</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="cases">
+          <div class="case-page case-management-page">
+            <div class="case-head">
+
+            </div>
+
+            <div class="case-main">
+              <div class="case-card">
+                <div class="case-card-head">筛选条件</div>
+                <div class="filter-body" id="caseFilters">
+                  <label>关键词</label><input class="case-input" id="caseSearch" placeholder="病例号 / 患者姓名 / 医生" />
+                  <label>科室</label><select class="case-select" id="caseDeptFilter"><option value="">全部科室</option><option>皮肤科</option><option>肿瘤内科</option><option>妇产科</option><option>神经外科</option></select>
+                  <label>状态</label><select class="case-select" id="caseStatusFilter"><option value="">全部状态</option><option>已采集待检验</option><option>核验中</option><option>检验驳回</option><option>待审批</option><option>核验通过</option><option>已回收</option><option>已入库</option><option>返修中</option></select>
+                  <label>等级</label><select class="case-select" id="caseGradeFilter"><option value="">全部等级</option><option>甲</option><option>乙</option><option>丙</option></select>
+                  <label>上传时间</label><input class="case-date" value="开始日期　　　　~　　　结束日期" readonly />
+                  <div class="filter-actions">
+                    <button class="case-btn primary" id="caseFilterApply" data-toast="筛选条件已应用">查询</button>
+                    <button class="case-btn" id="caseFilterReset" data-toast="筛选条件已重置">重置</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="case-card case-list-card">
+                <div class="case-list-top">
+                  <h2>全部病历</h2>
+                  <div class="case-list-actions">
+                    <label><input type="checkbox"> 全选</label>
+                    <button class="case-btn" data-toast="病例列表已导出">⇩ 导出</button>
+                    <button class="case-btn" data-toast="病例列表已刷新">↻ 刷新</button>
+                    <span class="case-pager">共 156 条 <span class="pager-box">‹</span><span class="pager-box">1</span><span>/ 8</span><span class="pager-box">›</span><span class="pager-box" style="min-width:82px;color:#38527a">20 条/页</span></span>
+                  </div>
+                </div>
+                <div class="case-table-wrap">
+                  <table class="case-table">
+                    <colgroup>
+                      <col style="width:36px"><col style="width:142px"><col style="width:92px"><col style="width:134px"><col style="width:98px"><col style="width:138px"><col style="width:86px"><col style="width:72px"><col style="width:64px"><col style="width:64px"><col style="width:170px">
+                    </colgroup>
+                    <thead><tr><th><input type="checkbox"></th><th>病例号</th><th>患者姓名</th><th>科室</th><th>责任医生</th><th>上传时间</th><th>质控状态</th><th>评分</th><th>等级</th><th>问题数</th><th>操作</th></tr></thead>
+                    <tbody id="caseRows"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="case-quality-control-replica.js"></script>
+</body>
+</html>

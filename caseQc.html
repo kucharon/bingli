@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>病历质控 - 病历质控系统</title>
+  <link rel="stylesheet" href="case-quality-control-replica.css" />
+</head>
+<body>
+  <section class="app" id="app">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="logo-mark">十</div>
+        <div>
+          <h2>病历质控系统</h2>
+          <p>Medical Record Quality Control System</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="dashboard.html"><i>⌂</i><span>工作台</span></a>
+        <a href="cases.html"><i>▣</i><span>病例管理</span></a>
+        <a href="caseQc.html" class="active"><i>▤</i><span>病历质控</span></a>
+        <a href="quality.html"><i>✎</i><span>问题整改</span></a>
+        <a href="approval.html"><i>✓</i><span>审批中心</span></a>
+        <a href="template.html"><i>▥</i><span>质控规则</span></a>
+        <a href="insuranceRules.html"><i>◇</i><span>医保用药规则</span></a>
+        <a href="reports.html"><i>▧</i><span>BI分析</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left"><h5>病历质控</h5></div>
+        <div class="top-actions">
+          <div class="notice">♧<span class="badge">12</span></div>
+          <div>?</div>
+          <div class="user">
+            <div class="avatar">张</div>
+            <div><strong>张三</strong><span>主治医师⌄</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="caseQc">
+          <div class="qc-page">
+            <div class="qc-title"></div>
+
+            <div class="qc-layout">
+              <div class="case-card qc-card">
+                <div class="case-card-head">病历选择</div>
+                <div class="qc-picker-body">
+                  <div class="qc-dropzone">
+                    <div>
+                      <div class="qc-file-icon">✚</div>
+                      <strong>点击或拖拽文件到此处选择病历</strong>
+                      <p>支持批量选择，单个文件不超过10MB</p>
+                      <button class="case-btn primary" data-toast="已打开病历选择">选择病历</button>
+                    </div>
+                  </div>
+
+                  <div class="qc-template">
+                    <label>质控规则模板</label>
+                    <select>
+                      <option>请选择模板</option>
+                      <option>皮肤科病历质控模板</option>
+                      <option>肿瘤内科病历质控模板</option>
+                      <option>妇产科病历质控模板</option>
+                      <option>神经外科病历质控模板</option>
+                    </select>
+                  </div>
+
+                  <div class="qc-submit-row">
+                    <button class="case-btn primary" data-toast="已提交质控">→ 提交质控</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="case-card qc-card">
+                <div class="case-card-head">病历质控</div>
+                <div class="qc-table-wrap">
+                  <table class="qc-progress-table">
+                    <colgroup>
+                      <col style="width:150px"><col style="width:96px"><col style="width:136px"><col style="width:130px"><col style="width:96px">
+                    </colgroup>
+                    <thead><tr><th>病例号</th><th>医生</th><th>科室</th><th>进度</th><th>操作</th></tr></thead>
+                    <tbody>
+                      <tr><td>MR202405270100</td><td>李四</td><td>肿瘤内科</td><td><span class="qc-status">已完成</span></td><td><button class="qc-view-btn" data-view-jump="quality" data-case-id="MR202405270100">查看</button></td></tr>
+                      <tr><td>MR202405270099</td><td>王五</td><td>妇产科</td><td><span class="qc-status current">正在质控</span></td><td><button class="qc-view-btn" data-view-jump="quality" data-case-id="MR202405270099">查看</button></td></tr>
+                      <tr><td>MR202405270098</td><td>周六</td><td>神经外科</td><td><span class="qc-status pending">未完成</span></td><td><button class="qc-view-btn" data-view-jump="quality" data-case-id="MR202405270098">查看</button></td></tr>
+                      <tr><td>MR202405270096</td><td>郑八</td><td>肿瘤内科</td><td><span class="qc-status current">正在质控</span></td><td><button class="qc-view-btn" data-view-jump="quality" data-case-id="MR202405270096">查看</button></td></tr>
+                      <tr><td>MR202405270101</td><td>张三</td><td>皮肤科</td><td><span class="qc-status">已完成</span></td><td><button class="qc-view-btn" data-view-jump="quality" data-case-id="MR202405270101">查看</button></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="case-quality-control-replica.js"></script>
+</body>
+</html>

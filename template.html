@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>质控规则 - 病历质控系统</title>
+  <link rel="stylesheet" href="case-quality-control-replica.css" />
+</head>
+<body>
+  <section class="app" id="app">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="logo-mark">十</div>
+        <div>
+          <h2>病历质控系统</h2>
+          <p>Medical Record Quality Control System</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="dashboard.html"><i>⌂</i><span>工作台</span></a>
+        <a href="cases.html"><i>▣</i><span>病例管理</span></a>
+        <a href="caseQc.html"><i>▤</i><span>病历质控</span></a>
+        <a href="quality.html"><i>✎</i><span>问题整改</span></a>
+        <a href="approval.html"><i>✓</i><span>审批中心</span></a>
+        <a href="template.html" class="active"><i>▥</i><span>质控规则</span></a>
+        <a href="insuranceRules.html"><i>◇</i><span>医保用药规则</span></a>
+        <a href="reports.html"><i>▧</i><span>BI分析</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left"><h5>质控规则</h5></div>
+        <div class="top-actions">
+          <div class="notice">♧<span class="badge">12</span></div>
+          <div>?</div>
+          <div class="user">
+            <div class="avatar">张</div>
+            <div><strong>张三</strong><span>主治医师⌄</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="template">
+          <div class="rule-page">
+              <div class="rule-head">
+                <div></div>
+                <div class="rule-actions">
+                  <button class="rule-btn primary" data-toast="已新建规则模板">⊞　新建模板</button>
+                  <button class="rule-btn primary" data-toast="已新增规则">＋　新增规则</button>
+                </div>
+              </div>
+
+              <div class="template-summary">
+                <div class="template-summary-card">
+                  <div class="template-icon">▦</div>
+                  <div><strong>全院通用模板</strong><span>规则数量　256</span><span>适用科室　全院</span><small>● 已启用</small></div>
+                </div>
+                <div class="template-summary-card active">
+                  <div class="template-icon">♥</div>
+                  <div><strong>皮肤科病历质控模板</strong><span>规则数量　128</span><span>适用科室　皮肤科</span><small>● 已启用</small></div>
+                </div>
+                <div class="template-summary-card">
+                  <div class="template-icon green">✎</div>
+                  <div><strong>肿瘤内科模板</strong><span>规则数量　142</span><span>适用科室　肿瘤内科</span><small>● 已启用</small></div>
+                </div>
+                <div class="template-summary-card">
+                  <div class="template-icon orange">★</div>
+                  <div><strong>妇产科模板</strong><span>规则数量　96</span><span>适用科室　妇产科、神经外科</span><small style="color:#63728a">● 未启用</small></div>
+                </div>
+              </div>
+
+              <div class="rule-template-layout">
+                <div class="rule-template-row">
+                  <div class="rule-card-panel">
+                    <div class="rule-panel-head">模板列表</div>
+                    <div class="template-list-search"><input class="rule-input" placeholder="搜索模板名称" /></div>
+                    <div class="template-list">
+                      <div class="template-list-item active"><div class="template-list-item-icon">▦</div><div><strong>皮肤科病历质控模板</strong><span>皮肤科</span><span>规则数：128　版本：v2.3.1</span></div><span class="tag green">已启用</span></div>
+                      <div class="template-list-item"><div class="template-list-item-icon">▦</div><div><strong>全院通用模板</strong><span>全院</span><span>规则数：256　版本：v3.0.0</span></div><span class="tag green">已启用</span></div>
+                      <div class="template-list-item"><div class="template-list-item-icon">▦</div><div><strong>肿瘤内科通用模板</strong><span>肿瘤内科</span><span>规则数：168　版本：v2.1.0</span></div><span class="tag green">已启用</span></div>
+                      <div class="template-list-item"><div class="template-list-item-icon">▦</div><div><strong>神经外科通用模板</strong><span>神经外科</span><span>规则数：132　版本：v2.0.5</span></div><span class="tag green">已启用</span></div>
+                      <div class="template-list-item"><div class="template-list-item-icon">▦</div><div><strong>妇产科病历模板</strong><span>妇产科</span><span>规则数：118　版本：v1.9.8</span></div><span class="tag orange">停用</span></div>
+                      <div class="template-list-item"><div class="template-list-item-icon">▦</div><div><strong>神经外科模板</strong><span>神经外科</span><span>规则数：110　版本：v2.2.0</span></div><span class="tag green">已启用</span></div>
+                      <div class="template-list-item"><div class="template-list-item-icon">▦</div><div><strong>皮肤科专项模板</strong><span>皮肤科</span><span>规则数：86　版本：v1.8.6</span></div><span class="tag orange">停用</span></div>
+                    </div>
+                    <div class="rule-pager"><span>共 12 条</span><div class="rule-pages"><span class="rule-page-box">‹</span><span class="rule-page-box active">1</span><span class="rule-page-box">2</span><span class="rule-page-box">›</span></div><select class="rule-select" style="width:82px"><option>10 条/页</option></select></div>
+                  </div>
+
+                  <div class="rule-card-panel">
+                    <div class="rule-panel-head">规则编辑 / 测试 <span style="color:#9ba9ba">⌃</span></div>
+                    <div class="rule-editor-body">
+                      <div class="detail-line"><span>当前规则：</span><b style="color:var(--blue)">主诉书写规范</b></div>
+                      <div class="rule-form-row"><label>规则名称 <b>*</b></label><input class="rule-input" value="主诉书写规范" /></div>
+                      <div class="rule-form-row"><label>规则描述 <b>*</b></label><textarea class="rule-textarea">主诉应包含主要症状及起病时间，字数不少于10字。</textarea></div>
+                      <div class="rule-form-grid">
+                        <div class="rule-form-row"><label>适用科室 <b>*</b></label><select class="rule-select"><option>皮肤科</option></select></div>
+                        <div class="rule-form-row"><label>病历位置 <b>*</b></label><select class="rule-select"><option>主诉</option></select></div>
+                        <div class="rule-form-row"><label>权重（分）<b>*</b></label><input class="rule-input" value="5" /></div>
+                        <div class="rule-form-row"><label>严重程度 <b>*</b></label><select class="rule-select"><option>严重</option></select></div>
+                      </div>
+                      <div class="rule-form-row"><label>触发条件 <b>*</b></label><textarea class="rule-textarea">1. 主诉为空或"无主诉"；
+2. 主诉字数不足10字。</textarea></div>
+                    </div>
+                    <div class="rule-test-box">
+                      <div class="rule-panel-head">规则测试</div>
+                      <div class="rule-test-row"><select class="rule-select"><option>MR202405140045 张某某 男 58岁</option></select><button class="rule-btn" style="min-width:0;padding:0 10px">上传病历</button></div>
+                      <div style="padding:0 14px 12px"><button class="rule-btn primary" style="width:126px;min-width:0" data-toast="规则测试已运行">运行测试</button></div>
+                      <div class="match-box">
+                        <div class="match-head"><span>匹配结果</span><span>命中 <b style="color:var(--red)">3</b> 处　预计扣 <b style="color:var(--red)">5</b> 分</span></div>
+                        <pre class="match-body">命中位置（摘要）
+1. 病历主诉字段为空
+2. 主诉字数不足10字（当前8字）
+3. 未描述起病时间</pre>
+                      </div>
+                    </div>
+                    <div class="rule-save-actions">
+                      <button class="rule-btn primary" data-toast="规则已保存">保存规则</button>
+                      <button class="rule-btn" data-toast="已取消编辑">取消</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rule-card-panel rule-full-width">
+                  <div class="rule-panel-head">规则明细（皮肤科病历质控模板）</div>
+                  <div class="rule-table-toolbar">
+                    <input class="rule-input" placeholder="搜索规则名称" />
+                    <select class="rule-select"><option>全部类型</option></select>
+                    <select class="rule-select"><option>全部程度</option></select>
+                    <select class="rule-select"><option>全部状态</option></select>
+                    <button class="rule-btn" style="min-width:0;height:36px;padding:0 12px" data-toast="筛选已重置">重置</button>
+                  </div>
+                  <div class="rule-table-wrap">
+                    <table class="rule-data-table">
+                      <thead><tr><th>规则名称</th><th>规则类型</th><th>适用位置</th><th>权重</th><th>严重程度</th><th>触发条件摘要</th><th>状态</th><th>更新时间</th><th>操作</th></tr></thead>
+                      <tbody>
+                        <tr><td><a href="#">主诉书写规范</a></td><td>书写规范</td><td>主诉</td><td>5</td><td><span class="tag red">严重</span></td><td>主诉字数不足10字或无主诉</td><td><span class="tag green">启用</span></td><td>2024-05-10 10:30</td><td><span class="rule-table-actions"><button class="rule-link">编辑</button><button class="rule-link">复制</button><button class="rule-link">测试</button><button class="rule-link">停用</button></span></td></tr>
+                        <tr><td>现病史完整性</td><td>完整性</td><td>现病史</td><td>8</td><td><span class="tag red">严重</span></td><td>缺少起病时间、主要症状等</td><td><span class="tag green">启用</span></td><td>2024-05-09 15:20</td><td><span class="rule-table-actions"><button class="rule-link">编辑</button><button class="rule-link">复制</button><button class="rule-link">测试</button><button class="rule-link">停用</button></span></td></tr>
+                        <tr><td>诊断依据完整性</td><td>完整性</td><td>诊断</td><td>6</td><td><span class="tag orange">较重</span></td><td>缺少辅助检查或诊断依据</td><td><span class="tag green">启用</span></td><td>2024-05-09 14:05</td><td><span class="rule-table-actions"><button class="rule-link">编辑</button><button class="rule-link">复制</button><button class="rule-link">测试</button><button class="rule-link">停用</button></span></td></tr>
+                        <tr><td>医嘱用药合理性</td><td>合理性</td><td>医嘱</td><td>10</td><td><span class="tag red">严重</span></td><td>用药禁忌、超剂量或超适应症</td><td><span class="tag green">启用</span></td><td>2024-05-08 11:45</td><td><span class="rule-table-actions"><button class="rule-link">编辑</button><button class="rule-link">复制</button><button class="rule-link">测试</button><button class="rule-link">停用</button></span></td></tr>
+                        <tr><td>出院记录完整性</td><td>完整性</td><td>出院记录</td><td>6</td><td><span class="tag orange">较重</span></td><td>缺少出院诊断、出院去向等</td><td><span class="tag green">启用</span></td><td>2024-05-08 09:30</td><td><span class="rule-table-actions"><button class="rule-link">编辑</button><button class="rule-link">复制</button><button class="rule-link">测试</button><button class="rule-link">停用</button></span></td></tr>
+                        <tr><td>辅助检查合理性</td><td>合理性</td><td>检查</td><td>4</td><td><span class="tag orange">一般</span></td><td>不必要检查或重复检查</td><td><span class="tag green">启用</span></td><td>2024-05-07 16:20</td><td><span class="rule-table-actions"><button class="rule-link">编辑</button><button class="rule-link">复制</button><button class="rule-link">测试</button><button class="rule-link">停用</button></span></td></tr>
+                        <tr><td>病程记录及时性</td><td>及时性</td><td>病程记录</td><td>3</td><td><span class="tag orange">一般</span></td><td>超过24小时未完成病程记录</td><td><span class="tag green">启用</span></td><td>2024-05-07 10:15</td><td><span class="rule-table-actions"><button class="rule-link">编辑</button><button class="rule-link">复制</button><button class="rule-link">测试</button><button class="rule-link">停用</button></span></td></tr>
+                        <tr><td>术前评估完整性</td><td>完整性</td><td>术前记录</td><td>5</td><td><span class="tag orange">较重</span></td><td>缺少重要体征或风险评估</td><td><span class="tag green">启用</span></td><td>2024-05-06 15:40</td><td><span class="rule-table-actions"><button class="rule-link">编辑</button><button class="rule-link">复制</button><button class="rule-link">测试</button><button class="rule-link">停用</button></span></td></tr>
+                        <tr><td>知情同意书完整性</td><td>完整性</td><td>知情同意</td><td>4</td><td><span class="tag orange">一般</span></td><td>缺少签署或日期不完整</td><td><span class="tag green">启用</span></td><td>2024-05-06 11:25</td><td><span class="rule-table-actions"><button class="rule-link">编辑</button><button class="rule-link">复制</button><button class="rule-link">测试</button><button class="rule-link">停用</button></span></td></tr>
+                        <tr><td>会诊记录完整性</td><td>完整性</td><td>会诊记录</td><td>3</td><td><span class="tag orange">一般</span></td><td>缺少会诊意见或结论</td><td><span class="tag green">启用</span></td><td>2024-05-05 17:00</td><td><span class="rule-table-actions"><button class="rule-link">编辑</button><button class="rule-link">复制</button><button class="rule-link">测试</button><button class="rule-link">停用</button></span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="rule-pager"><span>共 128 条</span><div class="rule-pages"><span class="rule-page-box">‹</span><span class="rule-page-box active">1</span><span class="rule-page-box">2</span><span class="rule-page-box">3</span><span>...</span><span class="rule-page-box">13</span><span class="rule-page-box">›</span></div><select class="rule-select" style="width:82px"><option>10 条/页</option></select></div>
+                </div>
+              </div>
+            </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="case-quality-control-replica.js"></script>
+</body>
+</html>

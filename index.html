@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>登录 - 病历质控系统</title>
+  <link rel="stylesheet" href="case-quality-control-replica.css" />
+</head>
+<body>
+<section class="login-screen" id="loginScreen">
+    <div class="login-pane">
+      <form class="login-card" id="loginForm">
+        <div class="login-head">
+          <div class="shield"></div>
+          <div>
+            <h1>欢迎登录</h1>
+            <p>请使用医院内部账号登录</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="account">账号</label>
+          <input class="input" id="account" value="doctor.zhang" placeholder="请输入医院内部账号" />
+        </div>
+        <div class="field">
+          <label for="password">密码</label>
+          <input class="input" id="password" type="password" value="123456" placeholder="请输入密码" />
+        </div>
+        <div class="field">
+          <label for="code">验证码</label>
+          <div class="field-row">
+            <input class="input" id="code" value="7K3D" placeholder="请输入验证码" />
+            <div class="captcha">7K3D</div>
+          </div>
+        </div>
+        <div class="login-options">
+          <label><input type="checkbox" checked /> 记住账号</label>
+          <a href="#">忘记密码</a>
+        </div>
+        <button class="primary login-btn" type="submit">登录系统</button>
+        <div class="login-tags"><span>LDAP统一认证</span><span>内网安全访问</span><span>数据加密传输</span></div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

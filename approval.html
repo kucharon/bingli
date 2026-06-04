@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>审批中心 - 病历质控系统</title>
+  <link rel="stylesheet" href="case-quality-control-replica.css" />
+</head>
+<body>
+  <section class="app" id="app">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="logo-mark">十</div>
+        <div>
+          <h2>病历质控系统</h2>
+          <p>Medical Record Quality Control System</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="dashboard.html"><i>⌂</i><span>工作台</span></a>
+        <a href="cases.html"><i>▣</i><span>病例管理</span></a>
+        <a href="caseQc.html"><i>▤</i><span>病历质控</span></a>
+        <a href="quality.html"><i>✎</i><span>问题整改</span></a>
+        <a href="approval.html" class="active"><i>✓</i><span>审批中心</span></a>
+        <a href="template.html"><i>▥</i><span>质控规则</span></a>
+        <a href="insuranceRules.html"><i>◇</i><span>医保用药规则</span></a>
+        <a href="reports.html"><i>▧</i><span>BI分析</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left"><h5>审批中心</h5></div>
+        <div class="top-actions">
+          <div class="notice">♧<span class="badge">12</span></div>
+          <div>?</div>
+          <div class="user">
+            <div class="avatar">张</div>
+            <div><strong>张三</strong><span>主治医师⌄</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="approval">
+          <div class="approval-page">
+            <div class="approval-head">
+              
+            </div>
+
+            <div class="approval-main">
+              <div class="approval-stats">
+                <div class="approval-card approval-stat"><div class="approval-stat-icon">●</div><div><span>待审批（一级）</span><strong>6 <small>例</small></strong></div></div>
+                <div class="approval-card approval-stat"><div class="approval-stat-icon" style="background:rgba(32,201,151,.14);color:var(--green)">✓</div><div><span>待审批（二级）</span><strong>4 <small>例</small></strong></div></div>
+                <div class="approval-card approval-stat"><div class="approval-stat-icon" style="background:rgba(255,159,46,.16);color:var(--orange)">↩</div><div><span>待审批（四级）</span><strong>3 <small>例</small></strong></div></div>
+                <div class="approval-card approval-stat"><div class="approval-stat-icon" style="background:rgba(255,77,106,.14);color:var(--red)">◔</div><div><span>今日已驳回</span><strong>5 <small>例</small></strong></div></div>
+              </div>
+
+              <div class="approval-card">
+                <div class="approval-level-tabs" id="approvalLevelTabs">
+                  <button class="approval-level-tab active" data-level="1">科室质控员（一级）<span class="level-badge">6</span></button>
+                  <button class="approval-level-tab" data-level="2">档案室回收员（二级）<span class="level-badge">4</span></button>
+                  <button class="approval-level-tab" data-level="4">档案室回收员（四级）<span class="level-badge">3</span></button>
+                </div>
+                <div class="approval-filters">
+                  <label>科室</label><select class="approval-input"><option>请选择科室</option><option>皮肤科</option><option>肿瘤内科</option><option>妇产科</option><option>神经外科</option></select>
+                  <label>提交医生</label><select class="approval-input"><option>请选择医生</option></select>
+                  <label>评分等级</label><select class="approval-input"><option>全部</option><option>甲</option><option>乙</option><option>丙</option></select>
+                  <label>提交时间</label><input class="approval-input approval-date" value="开始日期　　　　~　　　结束日期" readonly>
+                  <label>关键词</label><input class="approval-input" value="" placeholder="请输入病例号/患者姓名">
+                </div>
+                <div class="approval-filter-actions">
+                  <button class="approval-btn primary" data-toast="审批列表已查询">查询</button>
+                  <button class="approval-btn" data-toast="筛选条件已重置">重置</button>
+                </div>
+                <div class="approval-table-wrap">
+                  <table class="approval-table">
+                    <thead><tr><th><input type="checkbox"></th><th>病例号</th><th>患者</th><th>科室</th><th>提交医生</th><th>提交时间</th><th>系统评分</th><th>等级</th><th>当前审批级</th><th>审批状态</th><th>操作</th></tr></thead>
+                    <tbody>
+                      <tr class="selected"><td><input type="checkbox" checked></td><td>MR202405270101</td><td>张某某</td><td>皮肤科</td><td>李四医生</td><td>2024-05-27 10:30</td><td class="approval-score-blue">88 分</td><td>甲</td><td>一级</td><td><span class="tag orange">待审批</span></td><td><span class="approval-table-actions"><button class="approval-link">查看详情</button><button class="approval-link" data-toast="审批已通过">通过</button><button class="approval-link" data-toast="已退回修改">退回</button></span></td></tr>
+                      <tr><td><input type="checkbox"></td><td>MR202405270100</td><td>李某某</td><td>肿瘤内科</td><td>王五医生</td><td>2024-05-27 10:15</td><td class="approval-score-blue">76 分</td><td>乙</td><td>二级</td><td><span class="tag orange">待审批</span></td><td><span class="approval-table-actions"><button class="approval-link">查看详情</button><button class="approval-link" data-toast="审批已通过">通过</button><button class="approval-link" data-toast="已退回修改">退回</button></span></td></tr>
+                      <tr><td><input type="checkbox"></td><td>MR202405270099</td><td>王某某</td><td>妇产科</td><td>赵六医生</td><td>2024-05-27 09:50</td><td class="approval-score-blue">92 分</td><td>甲</td><td>四级</td><td><span class="tag orange">待审批</span></td><td><span class="approval-table-actions"><button class="approval-link">查看详情</button><button class="approval-link" data-toast="审批已通过">通过</button><button class="approval-link" data-toast="已退回修改">退回</button></span></td></tr>
+                      <tr><td><input type="checkbox"></td><td>MR202405270096</td><td>陈某某</td><td>肿瘤内科</td><td>郑八医生</td><td>2024-05-27 09:20</td><td class="approval-score-red">55 分</td><td>丙</td><td>四级</td><td><span class="tag red">检验驳回</span></td><td><span class="approval-table-actions"><button class="approval-link">查看详情</button><span style="color:#9ba9ba">—</span><span style="color:#9ba9ba">—</span></span></td></tr>
+                      <tr><td><input type="checkbox"></td><td>MR202405270097</td><td>刘某某</td><td>皮肤科</td><td>吴七医生</td><td>2024-05-27 08:55</td><td class="approval-score-blue">91 分</td><td>甲</td><td>四级</td><td><span class="tag green">核验通过</span></td><td><span class="approval-table-actions"><button class="approval-link">查看详情</button><span style="color:#9ba9ba">—</span><span style="color:#9ba9ba">—</span></span></td></tr>
+                      <tr><td><input type="checkbox"></td><td>MR202405270094</td><td>周某某</td><td>神经外科</td><td>高十医生</td><td>2024-05-27 08:30</td><td class="approval-score-blue">85 分</td><td>乙</td><td>已完成</td><td><span class="tag green">已入库</span></td><td><span class="approval-table-actions"><button class="approval-link">查看详情</button><span style="color:#9ba9ba">—</span><span style="color:#9ba9ba">—</span></span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="approval-pager">
+                  <span>共 12 条</span>
+                  <span class="approval-pages"><span class="approval-page-box">‹</span><span class="approval-page-box active">1</span><span class="approval-page-box">2</span><span class="approval-page-box">›</span><span class="approval-page-box" style="min-width:88px">10 条/页</span></span>
+                </div>
+              </div>
+
+              <div class="approval-card">
+                <div class="approval-card-head">审批流转记录</div>
+                <div class="approval-history">
+                  <div class="approval-history-flow">
+                    <div class="history-step"><div class="history-icon">➤</div><div><strong>系统质控完成</strong><span>质控系统</span><span>2024-05-27 09:30</span><span>评分：88分 / 问题：8个</span></div></div>
+                    <div class="history-step"><div class="history-icon" style="background:#e8f5ff;color:var(--blue)">✓</div><div><strong>一级审批通过</strong><span>科室质控员 张静</span><span>2024-05-27 10:40</span><span>意见：病历完整，问题清晰</span></div></div>
+                    <div class="history-step"><div class="history-icon" style="background:#e8f5ff;color:var(--blue)">✓</div><div><strong>二级审批通过</strong><span>档案室回收员 王主任</span><span>2024-05-27 11:05</span><span>意见：同意一级意见</span></div></div>
+                    <div class="history-step"><div class="history-icon" style="background:#ffe9ee;color:var(--red)">↩</div><div><strong>四级审批驳回</strong><span>档案室回收员 赵主任</span><span>2024-05-27 11:40</span><span>意见：诊断依据仍需补充</span></div></div>
+                    <div class="history-step"><div class="history-icon" style="background:#fdf6ff;color:#7c3aad">↻</div><div><strong>返修中</strong><span>李四医生</span><span>2024-05-27 12:30</span><span>状态：返修中</span></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="approval-card approval-detail">
+              <div class="approval-card-head">审批详情 - MR202405270101</div>
+              <div class="approval-detail-body">
+                <div class="approval-detail-grid">
+                  <div><span>病例号</span><b>MR202405270101</b></div>
+                  <div><span>提交时间</span><b>2024-05-27 10:30</b></div>
+                  <div><span>患者</span><b>张某某</b></div>
+                  <div><span>科室</span><b>皮肤科</b></div>
+                  <div><span>提交医生</span><b>李四医生</b></div>
+                </div>
+                <div class="approval-score-summary">
+                  <div><span>系统评分</span><strong style="color:var(--blue)">88<small>分</small></strong></div>
+                  <div><span>等级</span><strong>甲</strong></div>
+                  <div><span>问题总数</span><strong>8<small>个</small></strong></div>
+                  <div><span>当前审批</span><strong style="color:var(--orange)">一级审批<small>中</small></strong></div>
+                </div>
+                <h3 style="margin:14px 0 8px;font-size:15px">系统质控问题清单 <span style="color:#63728a;font-weight:700">（共 8 个问题）</span></h3>
+                <table class="repair-table">
+                  <thead><tr><th>序号</th><th>问题描述</th><th>严重程度</th><th>扣分</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>主诉描述不完整</td><td><span class="tag orange">中</span></td><td>-3</td></tr>
+                    <tr><td>2</td><td>现病史内容不规范</td><td><span class="tag orange">中</span></td><td>-3</td></tr>
+                    <tr><td>3</td><td>辅助检查缺少结果</td><td><span class="tag red">高</span></td><td>-5</td></tr>
+                    <tr><td>4</td><td>诊断依据不足</td><td><span class="tag red">高</span></td><td>-5</td></tr>
+                    <tr><td>5</td><td>治疗方案描述不清</td><td><span class="tag orange">中</span></td><td>-3</td></tr>
+                    <tr><td>6</td><td>用药合理性问题</td><td><span class="tag orange">中</span></td><td>-3</td></tr>
+                    <tr><td>7</td><td>术后随访计划缺失</td><td><span class="tag blue">低</span></td><td>-1</td></tr>
+                    <tr><td>8</td><td>医保用药说明不足</td><td><span class="tag blue">低</span></td><td>-1</td></tr>
+                  </tbody>
+                </table>
+                <h3 style="margin:16px 0 8px;font-size:15px">审批意见</h3>
+                <textarea class="approval-opinion" placeholder="请输入审批意见（可选）"></textarea>
+                <div class="approval-opinion-count">0/200</div>
+                <h3 style="margin:16px 0 8px;font-size:15px">快捷意见</h3>
+                <div class="quick-opinions">
+                  <button>问题清单完整，审批通过</button>
+                  <button>系统评分合理，同意提交二级</button>
+                  <button>诊断依据仍需补充，驳回</button>
+                  <button>其他问题修改</button>
+                </div>
+                <div class="approval-decision">
+                  <button class="approval-btn primary" data-toast="审批已通过，流转至二级审批">✓　审批通过（流转下级）</button>
+                  <button class="approval-btn danger" data-toast="已驳回至医生">↩　驳回修改</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="case-quality-control-replica.js"></script>
+</body>
+</html>

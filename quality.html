@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>问题整改 - 病历质控系统</title>
+  <link rel="stylesheet" href="case-quality-control-replica.css" />
+</head>
+<body>
+  <section class="app" id="app">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="logo-mark">十</div>
+        <div>
+          <h2>病历质控系统</h2>
+          <p>Medical Record Quality Control System</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="dashboard.html"><i>⌂</i><span>工作台</span></a>
+        <a href="cases.html"><i>▣</i><span>病例管理</span></a>
+        <a href="caseQc.html"><i>▤</i><span>病历质控</span></a>
+        <a href="quality.html" class="active"><i>✎</i><span>问题整改</span></a>
+        <a href="approval.html"><i>✓</i><span>审批中心</span></a>
+        <a href="template.html"><i>▥</i><span>质控规则</span></a>
+        <a href="insuranceRules.html"><i>◇</i><span>医保用药规则</span></a>
+        <a href="reports.html"><i>▧</i><span>BI分析</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left"><h5>问题整改</h5></div>
+        <div class="top-actions">
+          <div class="notice">♧<span class="badge">12</span></div>
+          <div>?</div>
+          <div class="user">
+            <div class="avatar">张</div>
+            <div><strong>张三</strong><span>主治医师⌄</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="quality">
+          <div class="quality-page">
+            <div class="quality-head">
+              <div>
+               
+               
+              
+              </div>
+              <div class="quality-actions">
+                <button class="quality-btn" data-view-jump="caseQc">←　返回列表</button>
+                <button class="quality-btn primary" data-toast="整改内容已保存">保存修改</button>
+                <button class="quality-btn primary" data-toast="已提交审批">提交审批</button>
+              </div>
+            </div>
+
+            <div class="quality-card quality-case-list">
+              <div class="quality-card-head">病历列表 <button class="link-btn" data-view-jump="cases">查看全部</button></div>
+              <div class="quality-record-table-wrap">
+                <table class="quality-record-table">
+                  <colgroup>
+                    <col style="width:150px"><col style="width:110px"><col style="width:140px"><col style="width:150px"><col style="width:110px"><col style="width:80px"><col style="width:80px"><col style="width:100px"><col style="width:100px">
+                  </colgroup>
+                  <thead>
+                    <tr><th>病历号</th><th>医生</th><th>科室</th><th>上传时间</th><th>质控状态</th><th>评分</th><th>等级</th><th>问题数量</th><th>操作</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr class="active"><td>MR202405270100</td><td>李四</td><td>肿瘤内科</td><td>2024-05-27 14:15</td><td><span class="tag orange">核验中</span></td><td>82</td><td><span class="tag blue">甲</span></td><td>3</td><td><button class="quality-list-action" data-case-id="MR202405270100" data-toast="已切换至 MR202405270100">查看</button></td></tr>
+                    <tr><td>MR202405270099</td><td>王五</td><td>妇产科</td><td>2024-05-27 13:50</td><td><span class="tag red">检验驳回</span></td><td>58</td><td><span class="tag red">丙</span></td><td>9</td><td><button class="quality-list-action" data-case-id="MR202405270099" data-toast="已切换至 MR202405270099">查看</button></td></tr>
+                    <tr><td>MR202405270098</td><td>周六</td><td>神经外科</td><td>2024-05-27 13:20</td><td><span class="tag purple">待审批</span></td><td>88</td><td><span class="tag blue">甲</span></td><td>3</td><td><button class="quality-list-action" data-case-id="MR202405270098" data-toast="已切换至 MR202405270098">查看</button></td></tr>
+                    <tr><td>MR202405270096</td><td>郑八</td><td>肿瘤内科</td><td>2024-05-27 11:30</td><td><span class="tag purple">返修中</span></td><td>55</td><td><span class="tag red">丙</span></td><td>12</td><td><button class="quality-list-action" data-case-id="MR202405270096" data-toast="已切换至 MR202405270096">查看</button></td></tr>
+                    <tr><td>MR202405270094</td><td>高十</td><td>神经外科</td><td>2024-05-27 09:40</td><td><span class="tag green">已入库</span></td><td>85</td><td><span class="tag blue">乙</span></td><td>2</td><td><button class="quality-list-action" data-case-id="MR202405270094" data-toast="已切换至 MR202405270094">查看</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="quality-list-pager"><span>上一页</span><span class="active">1</span><span>2</span><span>3</span><span>下一页</span></div>
+            </div>
+
+            <div class="quality-card quality-overview" id="qualityOverview">
+              <div class="quality-metric"><span>系统评分</span><strong style="color:var(--blue)">82 <small>分</small></strong><small>满分 100 分</small></div>
+              <div class="quality-metric"><span>等级</span><strong style="color:var(--green)">甲</strong><small>良好</small></div>
+              <div class="quality-metric"><span>问题总数</span><strong>3 <small>个</small></strong><small>中危 2 个 / 低危 1 个</small></div>
+              <div class="quality-metric"><span>严重问题</span><strong style="color:#ff1f3d">0 <small>个</small></strong><small>无高危问题</small></div>
+              <div class="quality-metric"><span>当前状态</span><strong style="color:var(--orange)">核验中</strong><small>一级审批中</small></div>
+              <div class="quality-metric"><span>规则模板</span><strong style="font-size:18px">肿瘤内科质控模板</strong><small>版本：V2.3.0</small></div>
+            </div>
+
+            <div class="quality-workspace">
+              <div class="quality-card record-preview">
+                <div class="quality-card-head">病历内容预览 <button class="collapse-filter">段落导航⌄</button></div>
+                <div class="record-body">
+                  <div class="record-text">
+                    <div class="record-section"><strong>主诉</strong><p>反复胸闷、胸痛伴活动后气促 <span class="hl-red">1月</span>，加重 3 天。</p></div>
+                    <div class="record-section"><strong>现病史</strong><p>患者 1 月前无明显诱因出现胸闷、胸痛，<span class="hl-yellow">活动后为著</span>；休息后可缓解，无心悸、头晕、黑朦，无咳嗽、咳痰。入院后诊疗记录中将"活动后为著"描述为"活动后加重"，且未明确诱因与持续时间。患者既往有高血压病史5年，平素服用降压药物，血压控制尚可。否认糖尿病、冠心病等慢性病史，否认肝炎、结核等传染病史，否认手术外伤史，否认药物食物过敏史。</p></div>
+                    <div class="record-section"><strong>体格检查</strong><p>T：36.6℃，P：78次/分，R：18次/分，BP：138/86mmHg。神志清，精神可，双肺呼吸音清，未闻及干湿啰音，心界不大，心率78次/分，律齐，各瓣膜区未闻及病理性杂音。腹软，无压痛及反跳痛，肝脾肋下未触及，双下肢无水肿。</p></div>
+                    <div class="record-section"><strong>辅助检查</strong><p>心电图：窦性心律，ST-T 改变。<span class="hl-yellow">心肌酶谱：正常</span>。心脏彩超：左室舒张功能减低，EF值58%。胸部CT：双肺纹理增粗，未见明显实质性病变。血常规：WBC 6.5×10⁹/L，RBC 4.2×10¹²/L，Hb 130g/L，PLT 210×10⁹/L。肝肾功能：ALT 35U/L，AST 28U/L，Cr 85μmol/L。</p></div>
+                    <div class="record-section"><strong>初步诊断</strong><p>1. 冠状动脉粥样硬化性心脏病　不稳定型心绞痛<br>2. 高血压病 2级（中危）<br>3. 心功能Ⅱ级（NYHA分级）</p></div>
+                    <div class="record-section"><strong>诊疗计划</strong><p>1. 完善相关检查：动态心电图、运动平板试验、冠状动脉CTA；<br>2. 给予抗血小板、调脂、扩冠、降压等药物治疗；<br>3. 监测血压、心率变化，观察胸痛发作情况；<br>4. 请心内科会诊，评估是否需要行冠状动脉造影检查。</p></div>
+                    <div class="record-section"><strong>病程记录</strong><p>【2024-05-27 10:00】患者入院后一般情况可，未诉明显胸闷、胸痛。查体：BP 135/82mmHg，心率76次/分，律齐。继续目前治疗方案，密切观察病情变化。</p></div>
+                    <div class="record-section"><strong>出院小结</strong><p>患者因"反复胸闷、胸痛伴活动后气促1月，加重3天"入院，入院后完善相关检查，给予抗血小板、调脂、扩冠、降压等药物治疗，症状控制良好。患者目前病情稳定，准予出院。出院医嘱：1. 低盐低脂饮食，避免劳累及情绪激动；2. 按时服药，定期监测血压；3. 1周后门诊复查，如有不适及时就诊。</p></div>
+                  </div>
+                  <div class="segment-nav">
+                    <button>主诉</button>
+                    <button class="active">现病史</button>
+                    <button>体格检查</button>
+                    <button>辅助检查</button>
+                    <button>初步诊断</button>
+                    <button>诊疗计划</button>
+                    <button>病程记录</button>
+                    <button>出院小结</button>
+                  </div>
+                </div>
+                <div class="record-tools">
+                  <span>缩放</span>
+                  <select class="case-select"><option>100%</option><option>125%</option></select>
+                  <button class="quality-btn active">原文视图</button>
+                  <button class="quality-btn">标记视图</button>
+                  <button class="quality-btn download-original">⇩ 下载原文</button>
+                </div>
+              </div>
+
+              <div class="quality-card quality-issues" id="qualityIssues">
+                <div class="quality-card-head" id="qualityIssueHead">系统质控问题清单（共 3 个） <select class="issue-filter"><option>全部</option><option>高危</option><option>中危</option><option>低危</option></select></div>
+                <div class="quality-issue-list" id="qualityIssueList">
+                  <div class="quality-issue-item active"><div><div class="issue-title"><b>1. 主诉书写不规范</b><span class="severity orange">中危</span></div><small>位置：现病史　第2行</small></div><span class="deduct">-3分</span><span class="fix-state">未修改</span></div>
+                  <div class="quality-issue-item"><div><div class="issue-title"><b>2. 辅助检查缺少结果</b><span class="severity orange">中危</span></div><small>位置：辅助检查</small></div><span class="deduct">-3分</span><span class="fix-state">未修改</span></div>
+                  <div class="quality-issue-item"><div><div class="issue-title"><b>3. 时间要素缺失</b><span class="severity blue">低危</span></div><small>位置：现病史</small></div><span class="deduct">-1分</span><span class="fix-state">未修改</span></div>
+                </div>
+                <div class="issue-batch"><span>已选 1 项</span><button data-toast="已进入批量操作">批量操作</button></div>
+              </div>
+
+              <div class="quality-card quality-editor" id="qualityEditor">
+                <div class="quality-card-head">问题详情与整改 <span style="color:#63728a;font-size:13px">问题 1 / 3　‹　›</span></div>
+                <div class="editor-body">
+                  <div class="editor-summary">
+                    <div class="summary-cell"><span>问题类型</span><b>书写不规范</b></div>
+                    <div class="summary-cell"><span>严重程度</span><b><span class="severity orange">中危</span></b></div>
+                    <div class="summary-cell"><span>扣分值</span><b>-3分</b></div>
+                  </div>
+                  <div class="editor-row"><b>触发规则</b><span>R-01-主诉规范性：主诉应使用规范医学术语，避免使用模糊描述。</span></div>
+                  <div class="editor-row"><b>问题原因</b><span>现病史中描述胸闷伴活动后气促时间要素不完整，缺少具体持续时间。</span></div>
+                  <div class="editor-row"><b>整改建议</b><span>请补充明确症状持续时间和发作频率。</span></div>
+                  <div class="editor-row"><b>规则权重</b><span>权重：10 分　　适用范围：肿瘤内科住院病历</span></div>
+                  <div class="rectify-block">
+                    <b class="rectify-label">整改说明 <span>选填，至少 5 字</span></b>
+                    <textarea class="rectify-textarea">已将胸闷伴活动后气促补充为胸闷伴活动后气促1月，每日发作2-3次。</textarea>
+                    <div class="editor-count">22/500</div>
+                  </div>
+                  <div class="editor-actions">
+                    <button class="quality-btn primary" data-toast="已标记为已修改">标记已修改</button>
+                    <button class="quality-btn" data-toast="已忽略并记录说明">忽略并说明</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="quality-card" id="qualityFlowCard">
+              <div class="quality-card-head">质控流转记录</div>
+              <div class="rectify-flow">
+                <div class="flow-record" id="qualityFlowRecord">
+                  <div class="flow-record-step"><div class="flow-record-icon">⚙</div><div><strong>系统自动质控</strong><span>2024-05-27 14:15:00</span><span>系统完成自动质控，评分 82 分，共发现 3 个问题</span></div></div>
+                  <div class="flow-record-step"><div class="flow-record-icon">●</div><div><strong>医生查看</strong><span>2024-05-27 14:20:12</span><span>李四医生已打开并查看质控问题</span></div></div>
+                  <div class="flow-record-step green"><div class="flow-record-icon">✓</div><div><strong>一级审批通过</strong><span>2024-05-27 14:35:00</span><span>科室质控员审批通过，状态：核验中</span></div></div>
+                  <div class="flow-record-step orange"><div class="flow-record-icon">◔</div><div><strong>二级审批中</strong><span>2024-05-27 14:40:00</span><span>当前流转至档案室回收员（二级）审批</span></div></div>
+                  <div class="flow-record-step muted"><div class="flow-record-icon">✓</div><div><strong>四级审批</strong><span>待进行</span><span>等待档案室回收员（四级）最终审批</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="case-quality-control-replica.js"></script>
+</body>
+</html>

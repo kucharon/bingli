@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>医保用药规则 - 病历质控系统</title>
+  <link rel="stylesheet" href="case-quality-control-replica.css" />
+</head>
+<body>
+  <section class="app" id="app">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="logo-mark">十</div>
+        <div>
+          <h2>病历质控系统</h2>
+          <p>Medical Record Quality Control System</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="dashboard.html"><i>⌂</i><span>工作台</span></a>
+        <a href="cases.html"><i>▣</i><span>病例管理</span></a>
+        <a href="caseQc.html"><i>▤</i><span>病历质控</span></a>
+        <a href="quality.html"><i>✎</i><span>问题整改</span></a>
+        <a href="approval.html"><i>✓</i><span>审批中心</span></a>
+        <a href="template.html"><i>▥</i><span>质控规则</span></a>
+        <a href="insuranceRules.html" class="active"><i>◇</i><span>医保用药规则</span></a>
+        <a href="reports.html"><i>▧</i><span>BI分析</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left"><h5>医保用药规则</h5></div>
+        <div class="top-actions">
+          <div class="notice">♧<span class="badge">12</span></div>
+          <div>?</div>
+          <div class="user">
+            <div class="avatar">张</div>
+            <div><strong>张三</strong><span>主治医师⌄</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="insuranceRules">
+          <div class="insurance-page">
+              <div class="insurance-head">
+                <div></div>
+                <div class="rule-actions">
+                  <button class="rule-btn" data-toast="医保目录已导入">↥　导入医保目录</button>
+                  <button class="rule-btn primary" data-toast="已新增药品规则">＋　新增药品规则</button>
+                </div>
+              </div>
+
+              <div class="insurance-workspace">
+                <!-- 第一行：统计卡片 + 药品目录表格 -->
+                <div class="insurance-stats">
+                  <div class="insurance-stat"><div class="insurance-stat-icon">▤</div><div><span>药品规则总数</span><strong>1,286 <small style="font-size:13px">条</small></strong></div></div>
+                  <div class="insurance-stat"><div class="insurance-stat-icon green">✓</div><div><span>启用规则</span><strong>1,052 <small style="font-size:13px">条</small></strong></div></div>
+                  <div class="insurance-stat"><div class="insurance-stat-icon orange">●</div><div><span>待审核规则</span><strong>18 <small style="font-size:13px">条</small></strong></div></div>
+                </div>
+
+                <div class="rule-card-panel">
+                  <div class="rule-panel-head">药品目录与规则</div>
+                  <div class="insurance-filter">
+                    <input class="rule-input" placeholder="药品名称 / 编码搜索" />
+                    <select class="rule-select"><option>全部医保</option></select>
+                    <select class="rule-select"><option>全部科室</option><option>皮肤科</option><option>肿瘤内科</option><option>妇产科</option><option>神经外科</option></select>
+                    <select class="rule-select"><option>全部状态</option></select>
+                    <select class="rule-select"><option>全部类型</option></select>
+                    <button class="rule-btn primary" style="min-width:0;height:36px;padding:0 12px" data-toast="已查询医保规则">查询</button>
+                    <button class="rule-btn" style="min-width:0;height:36px;padding:0 12px" data-toast="筛选已重置">重置</button>
+                  </div>
+                  <div class="insurance-table-wrap">
+                    <table class="insurance-data-table">
+                      <colgroup>
+                        <col style="width:30px"><col style="width:110px"><col style="width:120px"><col style="width:70px"><col style="width:70px"><col style="width:auto"><col style="width:90px"><col style="width:70px"><col style="width:110px"><col style="width:130px">
+                      </colgroup>
+                      <thead><tr><th><input type="checkbox" /></th><th>药品编码</th><th>药品名称</th><th>医保类型</th><th>报销比例</th><th>适用限制</th><th>违规判断</th><th>规则状态</th><th>更新时间</th><th>操作</th></tr></thead>
+                      <tbody>
+                        <tr><td><input type="checkbox" /></td><td>XA10AEK026A0010101</td><td>阿托伐他汀钙片</td><td><span class="tag green">甲类</span></td><td>100%</td><td>高胆固醇、动脉硬化等</td><td><span class="tag red">超适应症使用</span></td><td><span class="tag green">启用</span></td><td>2024-05-14 09:32</td><td><span class="insurance-table-actions"><button class="rule-link">查看</button><button class="rule-link">编辑</button><button class="rule-link">停用</button><button class="rule-link">测试</button></span></td></tr>
+                        <tr><td><input type="checkbox" /></td><td>XB05AXH250A0010101</td><td>头孢曲松钠注射剂</td><td><span class="tag green">甲类</span></td><td>100%</td><td>细菌感染</td><td><span class="tag red">疗程超限</span></td><td><span class="tag green">启用</span></td><td>2024-05-14 09:15</td><td><span class="insurance-table-actions"><button class="rule-link">查看</button><button class="rule-link">编辑</button><button class="rule-link">停用</button><button class="rule-link">测试</button></span></td></tr>
+                        <tr class="selected"><td><input type="checkbox" checked /></td><td>XB06AXA464A0010101</td><td>依诺肝素钠注射液</td><td><span class="tag blue">乙类</span></td><td>80%</td><td>静脉血栓栓塞预防治疗</td><td><span class="tag red">缺少诊断依据</span></td><td><span class="tag green">启用</span></td><td>2024-05-14 09:02</td><td><span class="insurance-table-actions"><button class="rule-link">查看</button><button class="rule-link">编辑</button><button class="rule-link">停用</button><button class="rule-link">测试</button></span></td></tr>
+                        <tr><td><input type="checkbox" /></td><td>XA02BCB142A0010101</td><td>奥美拉唑肠溶胶囊</td><td><span class="tag blue">乙类</span></td><td>70%</td><td>消化性溃疡、反流性食管炎</td><td><span class="tag orange">重复用药</span></td><td><span class="tag green">启用</span></td><td>2024-05-14 08:46</td><td><span class="insurance-table-actions"><button class="rule-link">查看</button><button class="rule-link">编辑</button><button class="rule-link">停用</button><button class="rule-link">测试</button></span></td></tr>
+                        <tr><td><input type="checkbox" /></td><td>XE10CJJ012A0010101</td><td>胰岛素注射液</td><td><span class="tag blue">乙类</span></td><td>80%</td><td>糖尿病</td><td><span class="tag orange">疗程超限</span></td><td><span class="tag green">启用</span></td><td>2024-05-14 08:30</td><td><span class="insurance-table-actions"><button class="rule-link">查看</button><button class="rule-link">编辑</button><button class="rule-link">停用</button><button class="rule-link">测试</button></span></td></tr>
+                        <tr><td><input type="checkbox" /></td><td>XA07HAD043A0010101</td><td>氯吡格雷片</td><td><span class="tag blue">乙类</span></td><td>70%</td><td>抗血小板聚集治疗</td><td><span class="tag red">超适应症使用</span></td><td><span class="tag green">启用</span></td><td>2024-05-14 08:18</td><td><span class="insurance-table-actions"><button class="rule-link">查看</button><button class="rule-link">编辑</button><button class="rule-link">停用</button><button class="rule-link">测试</button></span></td></tr>
+                        <tr><td><input type="checkbox" /></td><td>XB02BDB063A0010101</td><td>注射用低分子肝素钙</td><td><span class="tag green">甲类</span></td><td>100%</td><td>敏感菌感染</td><td><span class="tag orange">疗程超限</span></td><td><span class="tag green">启用</span></td><td>2024-05-14 08:05</td><td><span class="insurance-table-actions"><button class="rule-link">查看</button><button class="rule-link">编辑</button><button class="rule-link">停用</button><button class="rule-link">测试</button></span></td></tr>
+                        <tr><td><input type="checkbox" /></td><td>XA11CCX005A0010101</td><td>氨氯地平片</td><td><span class="tag green">甲类</span></td><td>100%</td><td>高血压、冠心病</td><td><span class="tag orange">重复用药</span></td><td><span class="tag">停用</span></td><td>2024-05-13 17:44</td><td><span class="insurance-table-actions"><button class="rule-link">查看</button><button class="rule-link">编辑</button><button class="rule-link">启用</button><button class="rule-link">测试</button></span></td></tr>
+                        <tr><td><input type="checkbox" /></td><td>XE04AXT128A0010101</td><td>注射用盐酸头孢哌酮钠</td><td><span class="tag blue">乙类</span></td><td>80%</td><td>中重度细菌感染</td><td><span class="tag red">缺少诊断依据</span></td><td><span class="tag green">启用</span></td><td>2024-05-13 16:28</td><td><span class="insurance-table-actions"><button class="rule-link">查看</button><button class="rule-link">编辑</button><button class="rule-link">停用</button><button class="rule-link">测试</button></span></td></tr>
+                        <tr><td><input type="checkbox" /></td><td>XA12AAK057A0010101</td><td>瑞舒伐他汀钙片</td><td><span class="tag blue">乙类</span></td><td>70%</td><td>高胆固醇</td><td><span class="tag red">超适应症使用</span></td><td><span class="tag green">启用</span></td><td>2024-05-13 15:10</td><td><span class="insurance-table-actions"><button class="rule-link">查看</button><button class="rule-link">编辑</button><button class="rule-link">停用</button><button class="rule-link">测试</button></span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="rule-pager"><span>共 1,286 条</span><div class="rule-pages"><span class="rule-page-box">‹</span><span class="rule-page-box active">1</span><span class="rule-page-box">2</span><span class="rule-page-box">3</span><span class="rule-page-box">4</span><span class="rule-page-box">5</span><span>...</span><span class="rule-page-box">129</span><span class="rule-page-box">›</span></div><select class="rule-select" style="width:82px"><option>10 条/页</option></select></div>
+                </div>
+
+                <!-- 第二行：规则详情 + 质控命中示例 -->
+                <div class="insurance-detail-row">
+                  <div class="rule-card-panel insurance-detail-panel">
+                    <div class="rule-panel-head">规则详情</div>
+                    <div class="insurance-detail-body">
+                      <div class="detail-line"><span>药品名称：</span><b style="color:var(--blue)">依诺肝素钠注射液</b></div>
+                      <div class="detail-line"><span>药品编码：</span><b>XB06AXA464A0010101</b></div>
+                      <div class="detail-line"><span>医保类型：</span><b>乙类</b></div>
+                      <div class="detail-line"><span>报销比例：</span><b>80%</b></div>
+                      <div class="detail-line"><span>适用科室：</span><b>皮肤科、肿瘤内科、妇产科、神经外科</b></div>
+                      <div class="detail-line"><span>使用限制：</span><b>限静脉血栓栓塞的预防和治疗使用，需提供明确诊断依据</b></div>
+                      <div class="detail-line"><span>适应症范围：</span><b>静脉血栓栓塞的预防；深静脉血栓形成（DVT）治疗；肺栓塞（PE）治疗等</b></div>
+                      <div class="detail-line"><span>禁忌提示：</span><b>活动性出血患者禁用；血小板减少症慎用</b></div>
+                      <div class="detail-line"><span>触发条件：</span><b>病历中未出现明确的静脉血栓栓塞相关诊断；使用指征与适应症范围不符</b></div>
+                      <div class="detail-line"><span>扣分权重：</span><b>5 分/次　严重程度：<span style="color:var(--red)">严重</span></b></div>
+                      <div class="detail-line"><span>违规说明：</span><b>未提供静脉血栓栓塞相关诊断依据，存在超适应症使用风险。</b></div>
+                    </div>
+                  </div>
+
+                  <div class="rule-card-panel insurance-hit-panel">
+                    <div class="rule-panel-head">质控命中示例 <span style="color:#63728a;font-size:13px">共 10 条</span></div>
+                    <div class="hit-table-wrap">
+                      <table class="hit-table">
+                        <thead><tr><th>病例号</th><th>患者</th><th>命中原因</th><th>建议处理</th></tr></thead>
+                        <tbody>
+                          <tr><td>MR202405130123</td><td>李某某</td><td>未见静脉血栓栓塞诊断依据</td><td>补充诊断依据或停用</td></tr>
+                          <tr><td>MR202405120089</td><td>王某某</td><td>适应症为冠心病，不在范围</td><td>更换用药或补充说明</td></tr>
+                          <tr><td>MR202405100567</td><td>张某某</td><td>预防使用且未评估风险</td><td>完善评估记录</td></tr>
+                          <tr><td>MR202405090234</td><td>陈某某</td><td>用药剂量超出说明书范围</td><td>调整剂量或补充说明</td></tr>
+                          <tr><td>MR202405080156</td><td>刘某某</td><td>疗程超过14天未评估</td><td>进行疗程评估记录</td></tr>
+                          <tr><td>MR202405070089</td><td>赵某某</td><td>联合用药存在相互作用</td><td>调整用药方案</td></tr>
+                          <tr><td>MR202405060178</td><td>孙某某</td><td>肾功能不全未调整剂量</td><td>根据肌酐清除率调整</td></tr>
+                          <tr><td>MR202405050234</td><td>周某某</td><td>血小板减少未监测</td><td>增加血常规监测</td></tr>
+                          <tr><td>MR202405040167</td><td>吴某某</td><td>活动性出血未停用</td><td>立即停用并处理出血</td></tr>
+                          <tr><td>MR202405030198</td><td>郑某某</td><td>术后预防使用超7天</td><td>评估后停用或续用</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="insurance-actions">
+                      <button class="rule-btn primary" data-toast="医保规则修改已保存">保存修改</button>
+                      <button class="rule-btn" data-toast="医保规则测试已运行">运行规则测试</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 第三行：导入记录 -->
+                <div class="rule-card-panel">
+                  <div class="rule-panel-head">导入记录</div>
+                  <div class="import-table-wrap">
+                    <table class="import-table">
+                      <thead><tr><th>批次号</th><th>数据来源</th><th>导入人</th><th>导入时间</th><th>总数量</th><th>成功数量</th><th>失败数量</th><th>状态</th><th>备注</th><th>操作</th></tr></thead>
+                      <tbody>
+                        <tr><td>YBML-20240514-001</td><td>国家医保目录2024版</td><td>张三</td><td>2024-05-14 08:45</td><td>1,320</td><td>1,286</td><td>34</td><td><span class="tag green">导入成功</span></td><td>部分药品编码不匹配</td><td><button class="rule-link">查看详情</button></td></tr>
+                        <tr><td>YBML-20240507-001</td><td>省医保局更新包</td><td>李四</td><td>2024-05-07 17:20</td><td>85</td><td>82</td><td>3</td><td><span class="tag green">导入成功</span></td><td>-</td><td><button class="rule-link">查看详情</button></td></tr>
+                        <tr><td>YBML-20240430-001</td><td>国家医保目录2024版</td><td>王五</td><td>2024-04-30 09:15</td><td>1,305</td><td>1,302</td><td>3</td><td><span class="tag green">导入成功</span></td><td>-</td><td><button class="rule-link">查看详情</button></td></tr>
+                        <tr><td>YBML-20240415-001</td><td>手动导入</td><td>张三</td><td>2024-04-15 15:30</td><td>42</td><td>40</td><td>2</td><td><span class="tag orange">部分失败</span></td><td>2条规则格式错误</td><td><button class="rule-link">查看详情</button></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="case-quality-control-replica.js"></script>
+</body>
+</html>

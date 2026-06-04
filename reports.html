@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BI分析 - 病历质控系统</title>
+  <link rel="stylesheet" href="case-quality-control-replica.css" />
+</head>
+<body>
+  <section class="app" id="app">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="logo-mark">十</div>
+        <div>
+          <h2>病历质控系统</h2>
+          <p>Medical Record Quality Control System</p>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="dashboard.html"><i>⌂</i><span>工作台</span></a>
+        <a href="cases.html"><i>▣</i><span>病例管理</span></a>
+        <a href="caseQc.html"><i>▤</i><span>病历质控</span></a>
+        <a href="quality.html"><i>✎</i><span>问题整改</span></a>
+        <a href="approval.html"><i>✓</i><span>审批中心</span></a>
+        <a href="template.html"><i>▥</i><span>质控规则</span></a>
+        <a href="insuranceRules.html"><i>◇</i><span>医保用药规则</span></a>
+        <a href="reports.html" class="active"><i>▧</i><span>BI分析</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left"> <h5>BI分析</h5></div>
+        <div class="top-actions">
+          <div class="notice">♧<span class="badge">12</span></div>
+          <div>?</div>
+          <div class="user">
+            <div class="avatar">张</div>
+            <div><strong>张三</strong><span>主治医师⌄</span></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="reports">
+          <div class="page-head">
+            <div></div>
+            <div class="filters">
+              <input class="select" value="2024-05-01  →  2024-05-31" />
+              <select class="select"><option>全院</option><option>皮肤科</option><option>肿瘤内科</option><option>妇产科</option><option>神经外科</option></select>
+              <button class="primary" data-toast="BI报表已导出">导出报表</button>
+            </div>
+          </div>
+
+          <div class="grid stats">
+            <div class="card stat-card"><div class="stat-icon"><span>▤</span></div><div><span>质控病历量</span><strong>1,286</strong><small>环比上月 ↑ 12.8%</small></div></div>
+            <div class="card stat-card"><div class="stat-icon green">✓</div><div><span>质控通过率</span><strong>92.35%</strong><small>较目标高 2.35%</small></div></div>
+            <div class="card stat-card"><div class="stat-icon orange">!</div><div><span>问题总数</span><strong>342</strong><small>高频问题集中 3 类</small></div></div>
+            <div class="card stat-card"><div class="stat-icon purple">↻</div><div><span>整改完成率</span><strong>94.2%</strong><small>平均整改 1.8 天</small></div></div>
+            <div class="card stat-card"><div class="stat-icon red">↓</div><div><span>平均扣分</span><strong>8.2</strong><small>较上月下降 1.4 分</small></div></div>
+          </div>
+
+          <div class="grid two bi-layout-grid">
+            <div class="card">
+              <div class="card-title">质控质量趋势 <span class="tag blue">近 30 天</span></div>
+                <div class="bi-chart">
+                  <div class="bi-chart-bg">
+                    <svg viewBox="0 0 720 246" preserveAspectRatio="none" aria-label="质控趋势折线图">
+                      <polyline points="0,162 100,144 205,126 310,136 410,102 515,92 620,78 720,68" fill="none" stroke="#2f7bff" stroke-width="4" />
+                      <polyline points="0,184 100,178 205,164 310,152 410,140 515,118 620,108 720,96" fill="none" stroke="#20c997" stroke-width="4" />
+                      <polyline points="0,72 100,84 205,92 310,104 410,116 515,126 620,132 720,146" fill="none" stroke="#ff9f2e" stroke-width="4" />
+                      <circle cx="720" cy="68" r="6" fill="#2f7bff" />
+                      <circle cx="720" cy="96" r="6" fill="#20c997" />
+                      <circle cx="720" cy="146" r="6" fill="#ff9f2e" />
+                    </svg>
+                  </div>
+                  <div class="axis"><span>05-01</span><span>05-05</span><span>05-10</span><span>05-15</span><span>05-20</span><span>05-25</span><span>05-31</span></div>
+                  <div class="bi-legend">
+                    <span><i class="dot"></i>质控通过率</span>
+                    <span><i class="dot" style="background:var(--green)"></i>整改完成率</span>
+                    <span><i class="dot" style="background:var(--orange)"></i>问题发生率</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">科室质量排行 <span class="tag green">Top 4</span></div>
+                <div class="rank-list">
+                  <div class="rank-row"><span class="medal gold">1</span><b>皮肤科</b><div class="bar"><span style="width:96%"></span></div><span>96.2%</span></div>
+                  <div class="rank-row"><span class="medal silver">2</span><b>肿瘤内科</b><div class="bar"><span style="width:94%"></span></div><span>94.8%</span></div>
+                  <div class="rank-row"><span class="medal bronze">3</span><b>妇产科</b><div class="bar"><span style="width:93%"></span></div><span>93.6%</span></div>
+                  <div class="rank-row"><span class="medal">4</span><b>神经外科</b><div class="bar"><span style="width:91%"></span></div><span>91.4%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid three bi-panels-grid">
+              <div class="card">
+                <div class="card-title">问题类型分布</div>
+                <div class="bi-donut-wrap">
+                  <div class="bi-donut"></div>
+                  <div class="legend">
+                    <div class="legend-row"><span><i class="dot"></i>书写不规范</span><b>36%</b></div>
+                    <div class="legend-row"><span><i class="dot" style="background:var(--orange)"></i>内容缺失</span><b>22%</b></div>
+                    <div class="legend-row"><span><i class="dot" style="background:var(--red)"></i>诊疗不合理</span><b>18%</b></div>
+                    <div class="legend-row"><span><i class="dot" style="background:var(--green)"></i>医保用药</span><b>14%</b></div>
+                    <div class="legend-row"><span><i class="dot" style="background:#8aa0bd"></i>其他</span><b>10%</b></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">整改转化漏斗</div>
+                <div class="bi-funnel">
+                  <div class="funnel-row"><span>发现问题</span><div class="funnel-bar"><span style="width:100%"></span></div><b>342</b></div>
+                  <div class="funnel-row"><span>已派发</span><div class="funnel-bar"><span style="width:92%;background:var(--green)"></span></div><b>315</b></div>
+                  <div class="funnel-row"><span>整改中</span><div class="funnel-bar"><span style="width:58%;background:var(--orange)"></span></div><b>198</b></div>
+                  <div class="funnel-row"><span>已复核</span><div class="funnel-bar"><span style="width:42%;background:var(--purple)"></span></div><b>144</b></div>
+                  <div class="funnel-row"><span>已归档</span><div class="funnel-bar"><span style="width:37%;background:var(--blue)"></span></div><b>126</b></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">重点风险预警</div>
+                <div class="bi-risk-list">
+                  <div class="bi-risk-item"><div class="risk-level">高</div><div><strong>医保用药缺少诊断依据</strong><span>命中 28 次，集中在皮肤科和肿瘤内科</span></div><span class="tag red">需复核</span></div>
+                  <div class="bi-risk-item"><div class="risk-level orange">中</div><div><strong>出院诊断与医嘱不一致</strong><span>命中 21 次，较上周增加 8 次</span></div><span class="tag orange">跟进中</span></div>
+                  <div class="bi-risk-item"><div class="risk-level blue">低</div><div><strong>病程记录超时</strong><span>命中 17 次，整改闭环率 96%</span></div><span class="tag blue">观察</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card bi-detail-card">
+              <div class="card-title">科室 BI 明细 <button class="link-btn" data-toast="明细数据已刷新">刷新</button></div>
+              <div class="bi-table-wrap">
+                <table class="bi-table">
+                  <thead><tr><th>科室</th><th>质控病历</th><th>通过率</th><th>平均评分</th><th>问题数</th><th>严重问题</th><th>整改完成率</th><th>平均整改时长</th><th>风险等级</th><th>趋势</th></tr></thead>
+                  <tbody>
+                    <tr><td>皮肤科</td><td>186</td><td>96.2%</td><td>93.8</td><td>42</td><td>3</td><td>97.6%</td><td>1.2 天</td><td><span class="tag green">低</span></td><td><span class="tag green">向好</span></td></tr>
+                    <tr><td>肿瘤内科</td><td>152</td><td>90.4%</td><td>88.7</td><td>58</td><td>8</td><td>91.3%</td><td>2.1 天</td><td><span class="tag orange">中</span></td><td><span class="tag orange">波动</span></td></tr>
+                    <tr><td>妇产科</td><td>144</td><td>94.8%</td><td>92.1</td><td>36</td><td>4</td><td>95.7%</td><td>1.6 天</td><td><span class="tag green">低</span></td><td><span class="tag green">向好</span></td></tr>
+                    <tr><td>神经外科</td><td>138</td><td>89.7%</td><td>86.4</td><td>61</td><td>11</td><td>88.9%</td><td>2.8 天</td><td><span class="tag red">高</span></td><td><span class="tag red">预警</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="case-quality-control-replica.js"></script>
+</body>
+</html>
